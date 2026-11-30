@@ -57,7 +57,7 @@ dist
 
 # Gatsby files
 .cache/
-public
+# (Gatsby's `public` build folder is not ignored: in Next.js public/ holds the site's static files, such as og.png)
 
 # Storybook build outputs
 .out

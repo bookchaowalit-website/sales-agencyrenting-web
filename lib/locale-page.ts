@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, LOCALES, type Locale } from "./copy";
+import { SITE_URL } from "./site";
+import { socialCard } from "./social-card";
+
+const CARD = socialCard(String(SITE_URL));
 
 /**
  * Canonical, hreflang pair and og:url for one page, built from its own path (never the filter query),
@@ -19,7 +23,10 @@ export function pageMetadata(locale: Locale, path: string, title?: string): Meta
       locale: locale === "th" ? "th_TH" : "en_US",
       title: title ? `${title} | Agency Renting` : "Agency Renting | Sample property desk",
       description: "A bilingual design demo of a property desk for Thailand, with sample listings.",
+      // Every page sets its own openGraph, which replaces the root one, so the card image goes here too.
+      ...CARD.openGraph,
     },
+    twitter: CARD.twitter,
   };
 }
 
