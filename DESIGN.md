@@ -5,9 +5,11 @@ Since 2026-11-19 every page uses the shared **Reader shell** (`app/reader-shell.
 mismatched shadcn inner pages with one look: Geist plus self-hosted Noto Sans Thai, the `--rs-*`
 light/dark tokens, one top bar (with the language switch and the hub link) and one footer.
 
-- Home: page head with two actions, then the featured sample listings as rows.
-- Listings: GET search and rent/sale chips whose counts follow the search; a count line; rows; a
-  translated empty state with Clear filters.
+- Home: page head with two actions, then the featured sample listings as cards in a grid.
+- Listings: GET search, rent/sale chips and area chips; each count follows the other filters; a count line;
+  cards in a full-width grid (the whole card is the link, with a "View listing →" cue); a translated empty state
+  with Clear filters.
+- Top bar on phones (up to 640px): one row, brand and a Menu button; the links open below it (Escape closes).
 - Listing: back link, type and rent/sale tags, facts in the meta line, photo, description, features,
   nearby places, a sample-data note and previous/next.
 - Guides, About, Contact: honest text; no team, office, phone, inbox or invented figures.
