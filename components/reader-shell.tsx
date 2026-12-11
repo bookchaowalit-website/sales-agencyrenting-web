@@ -51,7 +51,7 @@ export function ReaderTop({ name, tagline, home = "/", links }: { name: string; 
       <a className="rs-brand" href={home}>{name}{tagline ? <small>{tagline}</small> : null}</a>
       <nav className="rs-nav" aria-label="Site">
         <ul>
-          {links.map((link) => <li key={link.href}><a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</a></li>)}
+          {links.map((link) => <li key={link.href}><a href={link.href} lang={thaiLang(link.label)} aria-current={link.current ? "page" : undefined}>{link.label}</a></li>)}
           <li><a href={HUB}>Bookchaowalit</a></li>
         </ul>
       </nav>
@@ -89,10 +89,13 @@ export function Tags({ tags, label }: { tags: string[]; label?: string }) {
   return <ul className="rs-tags" aria-label={label}>{tags.map((tag) => <li className="rs-tag" key={tag}>{tag}</li>)}</ul>;
 }
 
+/** Thai text (also the baht sign ฿) carries lang="th" on its own element, so the shell gives it the Thai line height. */
+const thaiLang = (text: string) => (/[\u0E00-\u0E7F]/.test(text) ? "th" : undefined);
+
 function MetaLine({ date, meta = [] }: { date?: string; meta?: string[] }) {
   const parts: ReactNode[] = [...(date ? [<time key="date" dateTime={date}>{formatDate(date)}</time>] : []), ...meta];
   if (parts.length === 0) return null;
-  return <p className="rs-entry-meta">{parts.map((part, i) => <span key={i}>{i > 0 ? " · " : null}{part}</span>)}</p>;
+  return <p className="rs-entry-meta">{parts.map((part, i) => <span key={i} lang={typeof part === "string" ? thaiLang(part) : undefined}>{i > 0 ? " · " : null}{part}</span>)}</p>;
 }
 
 /** Index rows (default) or cards. Each title link covers its whole entry, so the entry is one large target. */

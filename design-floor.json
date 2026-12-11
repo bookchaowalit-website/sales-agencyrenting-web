@@ -1,0 +1,36 @@
+{
+  "floor": "1.0.0",
+  "public": true,
+  "target": {
+    "serve": [
+      "npm",
+      "run",
+      "start",
+      "--",
+      "--port",
+      "4636"
+    ],
+    "url": "http://127.0.0.1:4636",
+    "timeoutSeconds": 120
+  },
+  "routes": [
+    "/en",
+    "/en/about",
+    "/en/contact",
+    "/en/listings",
+    "/en/articles",
+    "/th",
+    {
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ],
+  "widths": [
+    320,
+    375,
+    390,
+    768,
+    1440
+  ],
+  "waivers": []
+}
