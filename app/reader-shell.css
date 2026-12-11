@@ -200,7 +200,7 @@
 .rs-foot { display: flex; flex-wrap: wrap; gap: 0 20px; width: min(1120px, 100%); margin: 0 auto; padding: 8px clamp(16px, 4vw, 32px) 32px; border-top: 1px solid var(--rs-line); font-size: 14px; }
 .rs-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rs-muted); text-decoration: none; }
 .rs-foot a:hover { color: var(--rs-fg); text-decoration: underline; text-underline-offset: 3px; }
-.rs-foot p { flex-basis: 100%; margin: 4px 0 0; color: var(--rs-muted); }
+.rs-foot p { flex-basis: 100%; margin: 4px 0 0; color: var(--rs-muted); line-height: var(--rs-leading); }
 
 @media (max-width: 640px) {
   .rs-top { position: static; padding-bottom: 4px; }
