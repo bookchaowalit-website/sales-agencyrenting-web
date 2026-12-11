@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ListingsView } from "@/components/agency-views";
+import { parseArea } from "@/lib/areas";
 import { COPY, parseMode } from "@/lib/copy";
 import { pageMetadata, readLocale } from "@/lib/locale-page";
 import { sampleProperties, sortProperties } from "@/lib/sampleData";
@@ -20,5 +21,6 @@ export default async function Listings({ params, searchParams }: Props) {
   // Old links used ?property=<id>; send them to the listing's own page.
   const property = one(query.property);
   if (property && sampleProperties.some((item) => item.id === property)) redirect(`/${locale}/listings/${property}`);
-  return <ListingsView locale={locale} properties={sortProperties(sampleProperties, "date-new")} query={one(query.q).trim().slice(0, 80)} mode={parseMode(one(query.mode))} />;
+  const filters = { query: one(query.q).trim().slice(0, 80), mode: parseMode(one(query.mode)), area: parseArea(one(query.area)) };
+  return <ListingsView locale={locale} properties={sortProperties(sampleProperties, "date-new")} filters={filters} />;
 }

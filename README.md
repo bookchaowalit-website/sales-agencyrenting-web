@@ -15,7 +15,7 @@ Portfolio: [bookchaowalit.com](https://bookchaowalit.com)
 |---|---|
 | `/` | Redirects to `/en` |
 | `/[locale]` | Home (`en` or `th`; anything else 404s): head and the featured sample listings |
-| `/[locale]/listings` | Every sample listing; GET search (`?q=`) and rent/sale chips (`?mode=`); old `?property=<id>` links redirect to the listing page |
+| `/[locale]/listings` | Every sample listing as cards; GET search (`?q=`), rent/sale chips (`?mode=`) and area chips (`?area=`, slugs from `lib/areas.ts`); old `?property=<id>` links redirect to the listing page |
 | `/[locale]/listings/[id]` | One listing: facts, photo, features, nearby places, previous/next |
 | `/[locale]/articles` | Guides: none published yet (the draft guide in `content/articles/` has unsourced figures) |
 | `/[locale]/about`, `/[locale]/contact` | What the demo is, and where to reach the project (bookchaowalit.com) |

@@ -10,3 +10,35 @@ html, body { margin: 0; background: var(--rs-bg); }
 .ar-section-title { margin: 32px 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
 .ar-section-note { margin: 0 0 16px; color: var(--rs-muted); font-size: 15px; }
 .ar-section-title:lang(th) { line-height: 1.45; letter-spacing: 0; }
+
+/* Top bar: one row on phones. The links sit behind the Menu button until it is opened (components/site-menu.tsx). */
+.ar-menu-button { display: none; }
+@media (max-width: 640px) {
+  .ar-menu-button { display: inline-flex; align-items: center; min-height: 44px; margin-right: -4px; padding: 0 16px; border: 1px solid var(--rs-field-line); border-radius: 980px; background: transparent; color: var(--rs-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ar-menu-button:hover { background: var(--rs-hover); }
+  .ar-nav[data-open="false"] { display: none; }
+  .ar-nav[data-open="true"] { flex-basis: 100%; }
+  .ar-nav[data-open="true"] ul { flex-direction: column; gap: 0; padding-bottom: 8px; }
+  .ar-nav[data-open="true"] a { width: 100%; justify-content: flex-start; }
+}
+
+/* Listing cards: a grid across the full content width; the whole card is the link (see PropertyCard). */
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.ar-card { position: relative; display: flex; flex-direction: column; height: 100%; border: 1px solid var(--rs-line); border-radius: 18px; background: var(--rs-surface); transition: border-color .15s ease, box-shadow .15s ease; }
+.ar-card:hover { border-color: var(--rs-accent); box-shadow: 0 6px 20px rgb(0 0 0 / 8%); }
+.ar-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px 18px 0 0; background: var(--rs-line); }
+.ar-card-body { display: grid; flex: 1; align-content: start; gap: 6px; padding: 18px 20px 20px; }
+.ar-card-price { margin: 0; color: var(--rs-fg); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ar-card-facts, .ar-card-place { margin: 0; color: var(--rs-muted); font-size: 14px; overflow-wrap: anywhere; }
+.ar-card-title { margin: 6px 0 0; font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.ar-card-title:lang(th) { line-height: 1.5; }
+.ar-card-link { color: var(--rs-fg); text-decoration: none; }
+.ar-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ar-card-link:focus-visible { outline: 3px solid var(--rs-focus); outline-offset: 2px; border-radius: 4px; }
+.ar-card:hover .ar-card-link { color: var(--rs-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ar-card-cue { margin-top: auto; padding-top: 10px; color: var(--rs-accent); font-size: 15px; font-weight: 600; }
+.ar-card:hover .ar-card-cue { text-decoration: underline; text-underline-offset: 3px; }
+@media (forced-colors: active) {
+  .ar-card, .ar-menu-button { border: 1px solid CanvasText; }
+  .ar-card-link:focus-visible { outline-color: Highlight; }
+}

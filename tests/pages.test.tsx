@@ -19,6 +19,7 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import nextConfig from "@/next.config";
 import { filterListings } from "@/components/agency-views";
+import { AREAS, areaOf, areasInUse, parseArea } from "@/lib/areas";
 import { COPY, money, parseMode, typeLabel } from "@/lib/copy";
 import { sampleProperties } from "@/lib/sampleData";
 
@@ -155,6 +156,90 @@ describe("Thai place search", () => {
     expect(filterListings(sampleProperties, "ภูเก็ต", "all").shown.map((p) => p.location)).toEqual(["Patong Beach, Phuket"]);
     expect(filterListings(sampleProperties, "เชียงใหม่", "all").shown.map((p) => p.location)).toEqual(["Nimmanhaemin, Chiang Mai"]);
     expect(filterListings(sampleProperties, "กรุงเทพฯ", "all").shown).toHaveLength(3);
+  });
+});
+
+describe("listing cards", () => {
+  it("makes every listing one card whose title link covers it, with a View listing cue and its own photo", async () => {
+    const out = await html(Listings({ params: params("en"), searchParams: search() }));
+    expect(out.match(/class="ar-card"/g)).toHaveLength(sampleProperties.length);
+    for (const property of sampleProperties) {
+      expect(out).toContain(`class="ar-card-link" href="/en/listings/${property.id}"`);
+      expect(out).toContain(`src="${property.images[0].replaceAll("&", "&amp;")}"`);
+    }
+    expect(out).toContain(`${COPY.en.viewListing} →`);
+  });
+
+  it("uses the Thai cue on the Thai page", async () => {
+    const out = await html(Home({ params: params("th") }));
+    expect(out).toContain(`${COPY.th.viewListing} →`);
+    expect(out).toContain('class="ar-grid"');
+  });
+});
+
+describe("area filter", () => {
+  it("gives every sample listing a known area, and offers exactly the areas in use", () => {
+    for (const property of sampleProperties) expect(areaOf(property), property.location).toBeDefined();
+    expect(areasInUse(sampleProperties).map((area) => area.slug)).toEqual(AREAS.map((area) => area.slug));
+  });
+
+  it("accepts only known slugs from the URL", () => {
+    expect(parseArea("phuket")).toBe("phuket");
+    expect(parseArea("<script>")).toBe("all");
+    expect(parseArea(undefined)).toBe("all");
+  });
+
+  it("narrows by area, combines with rent or sale, and counts each chip under the other filters", () => {
+    expect(filterListings(sampleProperties, "", "all", "phuket").shown.map((p) => p.id)).toEqual(["2"]);
+    const rentInBangkok = filterListings(sampleProperties, "", "rent", "bangkok");
+    expect(rentInBangkok.shown.map((p) => p.id).sort()).toEqual(["4", "6"]);
+    expect(rentInBangkok.areaCounts.all).toBe(4);
+    expect(rentInBangkok.areaCounts.bangkok).toBe(2);
+    expect(rentInBangkok.areaCounts["chiang-mai"]).toBe(0);
+    expect(rentInBangkok.counts).toEqual({ all: 3, rent: 2, sale: 1 });
+  });
+
+  it("shows the area chips and a narrowed count on the listings page", async () => {
+    const out = await html(Listings({ params: params("en"), searchParams: search({ area: "phuket" }) }));
+    expect(out).toContain('aria-label="Area"');
+    expect(out).toContain('href="/en/listings?area=phuket" aria-current="page"');
+    expect(out).toContain("Showing 1 of 8 listings");
+    expect(out).toContain('class="ar-card-link" href="/en/listings/2"');
+  });
+
+  it("ignores an unknown area in the URL instead of filtering on it", async () => {
+    const out = await html(Listings({ params: params("en"), searchParams: search({ area: "nowhere" }) }));
+    expect(out).toContain("8 listings");
+  });
+
+  it("keeps the area in the search form and in the rent or sale chips", async () => {
+    const out = await html(Listings({ params: params("th"), searchParams: search({ mode: "rent", area: "bangkok" }) }));
+    expect(out).toContain('name="area" value="bangkok"');
+    expect(out).toContain(`href="/th/listings?mode=sale&amp;area=bangkok"`);
+    expect(out).toContain("แสดง 2 จาก 8 รายการ");
+    expect(out).toContain(COPY.th.areaLabel);
+  });
+
+  it("shows the honest empty state when area and search leave nothing", async () => {
+    const out = await html(Listings({ params: params("en"), searchParams: search({ q: "phuket", area: "koh-samui" }) }));
+    expect(out).toContain(COPY.en.emptyTitle);
+    expect(out).toContain(COPY.en.clearFilters);
+  });
+});
+
+describe("site menu", () => {
+  it("renders the links behind one button that says whether it is open", async () => {
+    const out = await html(Listings({ params: params("en"), searchParams: search() }));
+    const id = /aria-controls="([^"]+)"/.exec(out)?.[1];
+    expect(id).toBeTruthy();
+    expect(out).toContain(`<button class="ar-menu-button" type="button" aria-expanded="false" aria-controls="${id}"`);
+    expect(out).toContain(`<nav id="${id}" class="rs-nav ar-nav" aria-label="Site" data-open="false">`);
+    expect(out).toContain(`>${COPY.en.nav.menu}</button>`);
+  });
+
+  it("labels the Thai menu button in Thai", async () => {
+    const out = await html(Home({ params: params("th") }));
+    expect(out).toContain(`>${COPY.th.nav.menu}</button>`);
   });
 });
 
