@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 export type MenuLink = { href: string; label: string; current?: boolean };
 
@@ -13,6 +13,11 @@ export function SiteMenu({ name, tagline, home, links, hub, menuLabel }: { name:
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navId = useId();
+  // Without JavaScript the button cannot work, so the links stay visible until the menu is ready.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (headerRef.current) headerRef.current.dataset.menu = "ready";
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape" && open) {
@@ -22,7 +27,7 @@ export function SiteMenu({ name, tagline, home, links, hub, menuLabel }: { name:
   };
 
   return (
-    <header className="rs-top ar-top" onKeyDown={onKeyDown}>
+    <header ref={headerRef} className="rs-top ar-top" onKeyDown={onKeyDown}>
       <a className="rs-brand" href={home}>{name}{tagline ? <small>{tagline}</small> : null}</a>
       <button ref={buttonRef} className="ar-menu-button" type="button" aria-expanded={open} aria-controls={navId} onClick={() => setOpen((value) => !value)}>
         {menuLabel}

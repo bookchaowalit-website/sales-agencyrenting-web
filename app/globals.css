@@ -14,9 +14,9 @@ html, body { margin: 0; background: var(--rs-bg); }
 /* Top bar: one row on phones. The links sit behind the Menu button until it is opened (components/site-menu.tsx). */
 .ar-menu-button { display: none; }
 @media (max-width: 640px) {
-  .ar-menu-button { display: inline-flex; align-items: center; min-height: 44px; margin-right: -4px; padding: 0 16px; border: 1px solid var(--rs-field-line); border-radius: 980px; background: transparent; color: var(--rs-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ar-top[data-menu="ready"] .ar-menu-button { display: inline-flex; align-items: center; min-height: 44px; margin-right: -4px; padding: 0 16px; border: 1px solid var(--rs-field-line); border-radius: 980px; background: transparent; color: var(--rs-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .ar-menu-button:hover { background: var(--rs-hover); }
-  .ar-nav[data-open="false"] { display: none; }
+  .ar-top[data-menu="ready"] .ar-nav[data-open="false"] { display: none; }
   .ar-nav[data-open="true"] { flex-basis: 100%; }
   .ar-nav[data-open="true"] ul { flex-direction: column; gap: 0; padding-bottom: 8px; }
   .ar-nav[data-open="true"] a { width: 100%; justify-content: flex-start; }
