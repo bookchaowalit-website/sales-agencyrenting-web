@@ -91,6 +91,7 @@ html, body { margin: 0; background: var(--rs-bg); }
 .rs { background-color: var(--rs-bg); background-image: var(--ar-streets); background-size: 560px 560px; }
 .rs-top { background: color-mix(in srgb, var(--rs-surface) 94%, transparent); border-bottom: 3px solid var(--ar-water); }
 .rs-brand { align-items: center; font-weight: 800; letter-spacing: -.01em; }
+.rs-brand small { letter-spacing: 0; } /* the Thai tagline keeps normal tracking (ADR-0007 thai-typography) */
 /* Brand mark: a coral map pin drawn in CSS. */
 .rs-brand::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: -2px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle at 50% 50%, var(--ar-pin-dot) 0 3px, var(--ar-pin) 3.5px); transform: rotate(-45deg); }
 .rs-head h1, .rs-article-head h1, .ar-section-title, .rs-section-head h2 { font-weight: 800; letter-spacing: -.02em; }
