@@ -7,4 +7,17 @@ describe("globals.css", () => {
     const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
     expect(css).not.toMatch(/scroll-padding-top/);
   });
+
+  it("gives selected chips the system highlight colours back in forced-colors mode", () => {
+    const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+    const at = css.lastIndexOf("@media (forced-colors: active)");
+    expect(at).toBeGreaterThan(css.indexOf("background: var(--ar-water); color: var(--rs-bg)"));
+    expect(css.slice(at)).toContain('.rs-chip[aria-current="page"], .rs-chip[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }');
+  });
+
+  it("keeps the hit area of a lifted card where it rested", () => {
+    const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+    expect(css).toMatch(/\.ar-card:hover \{[^}]*transform: translateY\(-2px\)/);
+    expect(css).toContain(".ar-card:hover .ar-card-link::after { bottom: -4px; }");
+  });
 });

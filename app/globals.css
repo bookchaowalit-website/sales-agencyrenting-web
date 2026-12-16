@@ -120,6 +120,8 @@ html, body { margin: 0; background: var(--rs-bg); }
 /* Listing cards: map-tile cards with a solid edge, a coral map-pin badge on the photo, a pin before the place. */
 .ar-card { border: 2px solid var(--ar-card-edge); border-radius: 22px; box-shadow: 0 5px 0 var(--ar-card-edge); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
 .ar-card:hover { border-color: var(--ar-water); box-shadow: 0 5px 0 var(--ar-water); transform: translateY(-2px); }
+/* The lifted card keeps its resting hit area: the link's overlay reaches down over the 2px border and the 2px it moved, so a pointer at the bottom edge does not flicker in and out of hover. */
+.ar-card:hover .ar-card-link::after { bottom: -4px; }
 .ar-card-photo { border-radius: 20px 20px 0 0; }
 .ar-card::before { content: ""; position: absolute; top: 14px; left: 14px; z-index: 1; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle, var(--ar-pin-dot) 0 5px, var(--ar-pin) 5.5px); box-shadow: 0 0 0 3px var(--rs-surface); transform: rotate(-45deg); pointer-events: none; }
 .ar-card-price { color: var(--ar-pin); font-size: 20px; font-weight: 800; }
@@ -131,4 +133,6 @@ html, body { margin: 0; background: var(--rs-bg); }
 @media (forced-colors: active) {
   .rs-brand::before, .ar-card::before, .ar-card-place::before, .rs-main > .rs-head::after { forced-color-adjust: none; }
   .rs-main > .rs-head, .rs-main > article { border: 1px solid CanvasText; }
+  /* The teal selected chip above would beat the shell's forced-colors rule (same specificity, later); give the system colours back. */
+  .rs-chip[aria-current="page"], .rs-chip[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
 }
