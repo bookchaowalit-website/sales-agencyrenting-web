@@ -3,9 +3,6 @@
 
 html, body { margin: 0; background: var(--rs-bg); }
 
-/* Geist for Latin text, then the self-hosted Noto Sans Thai for Thai, then system fonts. */
-:root { --rs-font: var(--font-geist-sans, -apple-system), var(--font-noto-thai, "Noto Sans Thai"), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-
 /* Home: the picks section title under the page head. */
 .ar-section-title { margin: 32px 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
 .ar-section-note { margin: 0 0 16px; color: var(--rs-muted); font-size: 15px; }
@@ -41,4 +38,102 @@ html, body { margin: 0; background: var(--rs-bg); }
 @media (forced-colors: active) {
   .ar-card, .ar-menu-button { border: 1px solid CanvasText; }
   .ar-card-link:focus-visible { outline-color: Highlight; }
+}
+
+/*
+ * Identity (2026-12-11): a neighbourhood map. Teal water, coral map pins, a faint street map behind the page,
+ * Nunito (rounded Latin) with Noto Sans Thai Looped. These values override the Reader shell tokens, which stay
+ * byte-identical in app/reader-shell.css. Contrast (WCAG formula, light / dark), recorded in DESIGN.md:
+ * --rs-fg on --rs-bg 12.8 / 14.6, on --rs-surface 14.1 / 11.9; --rs-muted on --rs-bg 6.0 / 8.5, on --rs-surface 6.6 / 6.9;
+ * --rs-accent on --rs-bg 5.7 / 9.2, on --rs-surface 6.3 / 7.5; --ar-pin (prices) on --rs-surface 5.7 / 5.9;
+ * --rs-on-button on --rs-button 5.7 / 8.3; --rs-tag-fg on --rs-tag-bg 7.2 / 7.6; --rs-field-line 3.9 / 4.5 on --rs-bg,
+ * 3.7 / 3.3 on the street lines.
+ */
+:root {
+  --rs-bg: #eef6f4;
+  --rs-surface: #ffffff;
+  --rs-fg: #12302f;
+  --rs-muted: #46625f;
+  --rs-line: #c5dcd8;
+  --rs-field-line: #5f807c;
+  --rs-hover: rgb(11 107 107 / 9%);
+  --rs-accent: #0b6b6b;
+  --rs-button: #b83a26;
+  --rs-button-hover: #9e2f1d;
+  --rs-on-button: #ffffff;
+  --rs-focus: #0b6b6b;
+  --rs-tag-bg: #dcefec;
+  --rs-tag-fg: #0d5554;
+  --rs-code-bg: #e3efed;
+  --rs-code-fg: #12302f;
+  --rs-quote: #b83a26;
+  --ar-pin: #b83a26;
+  --ar-pin-dot: #ffffff;
+  --ar-water: #0b6b6b;
+  --ar-card-edge: #c5dcd8;
+  --ar-map-pins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='100' cy='100' r='100'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='200' height='200' fill='%23dcefec'/%3E%3Cpath d='M-10 150 C 40 120 90 175 210 130' fill='none' stroke='%23bfe0da' stroke-width='22'/%3E%3Cg stroke='%23ffffff' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 70H200M70 0V200M-10 210 210 -10' stroke-width='7'/%3E%3Cpath d='M0 30H200M0 110H200M30 0V200M120 0V200M165 0V200' stroke-width='3.5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23b83a26'%3E%3Cpath d='M62 34c-12.2 0-22 9.8-22 22 0 16.5 22 40 22 40s22-23.5 22-40c0-12.2-9.8-22-22-22z'/%3E%3Cpath d='M138 86c-9.4 0-17 7.6-17 17 0 12.8 17 31 17 31s17-18.2 17-31c0-9.4-7.6-17-17-17z'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='62' cy='56' r='8'/%3E%3Ccircle cx='138' cy='103' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  /* Street map tile: white streets and a pale river on the sea-mist page. Decorative only. */
+  --ar-streets: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cpath d='M-20 410 C 90 360 160 460 280 400 S 470 330 580 380' fill='none' stroke='%23d6eae6' stroke-width='38'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M0 120H560M0 260H560M140 0V560M380 0V560M-40 600 600 -40' stroke-width='11'/%3E%3Cpath d='M0 60H560M0 190H560M0 320H560M0 500H560M60 0V560M220 0V560M300 0V560M460 0V560' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
+  --rs-font: var(--font-nunito, ui-rounded), var(--font-thai-looped, "Noto Sans Thai Looped"), ui-rounded, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rs-bg: #0a2224; --rs-surface: #113335; --rs-fg: #e6f3f1; --rs-muted: #9fc0bc; --rs-line: #1f4a4b; --rs-field-line: #5f8d89;
+    --rs-hover: rgb(95 211 198 / 10%); --rs-accent: #5fd3c6; --rs-button: #ff8a70; --rs-button-hover: #ffa08a; --rs-on-button: #1c0c08;
+    --rs-focus: #5fd3c6; --rs-tag-bg: #1d4a4b; --rs-tag-fg: #c9e9e4; --rs-code-bg: #0d2a2c; --rs-code-fg: #e6f3f1; --rs-quote: #ff8a70;
+    --ar-pin: #ff8a70; --ar-pin-dot: #0a2224; --ar-water: #5fd3c6; --ar-card-edge: #24504f;
+    --ar-map-pins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='100' cy='100' r='100'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='200' height='200' fill='%231d4a4b'/%3E%3Cpath d='M-10 150 C 40 120 90 175 210 130' fill='none' stroke='%230d2f31' stroke-width='22'/%3E%3Cg stroke='%232b5a5a' stroke-linecap='round' fill='none'%3E%3Cpath d='M0 70H200M70 0V200M-10 210 210 -10' stroke-width='7'/%3E%3Cpath d='M0 30H200M0 110H200M30 0V200M120 0V200M165 0V200' stroke-width='3.5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23ff8a70'%3E%3Cpath d='M62 34c-12.2 0-22 9.8-22 22 0 16.5 22 40 22 40s22-23.5 22-40c0-12.2-9.8-22-22-22z'/%3E%3Cpath d='M138 86c-9.4 0-17 7.6-17 17 0 12.8 17 31 17 31s17-18.2 17-31c0-9.4-7.6-17-17-17z'/%3E%3C/g%3E%3Cg fill='%230a2224'%3E%3Ccircle cx='62' cy='56' r='8'/%3E%3Ccircle cx='138' cy='103' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    --ar-streets: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cpath d='M-20 410 C 90 360 160 460 280 400 S 470 330 580 380' fill='none' stroke='%23071a1c' stroke-width='38'/%3E%3Cg fill='none' stroke='%23143a3c' stroke-linecap='round'%3E%3Cpath d='M0 120H560M0 260H560M140 0V560M380 0V560M-40 600 600 -40' stroke-width='11'/%3E%3Cpath d='M0 60H560M0 190H560M0 320H560M0 500H560M60 0V560M220 0V560M300 0V560M460 0V560' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* The street map sits behind every page; cards and the top bar are solid, so text never sits on a busy line. */
+.rs { background-color: var(--rs-bg); background-image: var(--ar-streets); background-size: 560px 560px; }
+.rs-top { background: color-mix(in srgb, var(--rs-surface) 94%, transparent); border-bottom: 3px solid var(--ar-water); }
+.rs-brand { align-items: center; font-weight: 800; letter-spacing: -.01em; }
+.rs-brand small { letter-spacing: 0; } /* the Thai tagline keeps normal tracking (ADR-0007 thai-typography) */
+/* Brand mark: a coral map pin drawn in CSS. */
+.rs-brand::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: -2px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle at 50% 50%, var(--ar-pin-dot) 0 3px, var(--ar-pin) 3.5px); transform: rotate(-45deg); }
+.rs-head h1, .rs-article-head h1, .ar-section-title, .rs-section-head h2 { font-weight: 800; letter-spacing: -.02em; }
+.rs-head h1:lang(th), .rs-article-head h1:lang(th) { letter-spacing: 0; }
+
+/* Page head: a map panel with a street grid and a cluster of pins, like the corner of a neighbourhood map.
+   The round map is held inside the panel's top and bottom edges, so it shrinks in a short head and never crosses the border. */
+.rs-main > .rs-head { position: relative; max-width: none; padding: clamp(24px, 4vw, 40px); padding-right: clamp(24px, 22vw, 260px); border: 2px solid var(--ar-card-edge); border-radius: 28px; background: var(--rs-surface); box-shadow: 0 5px 0 var(--ar-card-edge); }
+.rs-main > .rs-head > * { max-width: var(--rs-measure); }
+.rs-main > .rs-head::after { content: ""; position: absolute; top: 16px; bottom: 16px; right: clamp(20px, 3vw, 40px); width: clamp(120px, 16vw, 190px); background: var(--ar-map-pins) right center / contain no-repeat; pointer-events: none; }
+@media (max-width: 640px) {
+  .rs-main > .rs-head { padding: 22px 18px; border-radius: 22px; }
+  .rs-main > .rs-head::after { display: none; }
+}
+
+/* Buttons: coral, like the pins; secondary links stay teal. */
+.rs-button { font-weight: 800; box-shadow: 0 3px 0 color-mix(in srgb, var(--rs-button) 55%, #000); }
+.rs-button:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--rs-button) 55%, #000); }
+.rs-plain { font-weight: 700; }
+.rs-chip { background: var(--rs-surface); font-weight: 600; }
+.rs-chip[aria-current="page"], .rs-chip[aria-pressed="true"] { border-color: var(--ar-water); background: var(--ar-water); color: var(--rs-bg); }
+.rs-empty, .rs-pager a { border-width: 2px; background: var(--rs-surface); }
+.rs-article-head, .rs-pager { border-color: var(--ar-card-edge); }
+.rs-main > article { padding: clamp(20px, 4vw, 40px); border: 2px solid var(--ar-card-edge); border-radius: 28px; background: var(--rs-surface); }
+.rs-foot { border-top: 3px solid var(--ar-water); background: var(--rs-bg); }
+
+/* Listing cards: map-tile cards with a solid edge, a coral map-pin badge on the photo, a pin before the place. */
+.ar-card { border: 2px solid var(--ar-card-edge); border-radius: 22px; box-shadow: 0 5px 0 var(--ar-card-edge); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.ar-card:hover { border-color: var(--ar-water); box-shadow: 0 5px 0 var(--ar-water); transform: translateY(-2px); }
+/* The lifted card keeps its resting hit area: the link's overlay reaches down over the 2px border and the 2px it moved, so a pointer at the bottom edge does not flicker in and out of hover. */
+.ar-card:hover .ar-card-link::after { bottom: -4px; }
+.ar-card-photo { border-radius: 20px 20px 0 0; }
+.ar-card::before { content: ""; position: absolute; top: 14px; left: 14px; z-index: 1; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle, var(--ar-pin-dot) 0 5px, var(--ar-pin) 5.5px); box-shadow: 0 0 0 3px var(--rs-surface); transform: rotate(-45deg); pointer-events: none; }
+.ar-card-price { color: var(--ar-pin); font-size: 20px; font-weight: 800; }
+.ar-card-title { font-weight: 800; }
+.ar-card-place { display: flex; align-items: center; gap: 6px; }
+.ar-card-place::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50% 50% 50% 0; background: radial-gradient(circle, var(--rs-surface) 0 2px, var(--ar-water) 2.5px); transform: rotate(-45deg); }
+.ar-card .rs-tag { font-weight: 700; }
+.ar-card-cue { font-weight: 800; }
+@media (forced-colors: active) {
+  .rs-brand::before, .ar-card::before, .ar-card-place::before, .rs-main > .rs-head::after { forced-color-adjust: none; }
+  .rs-main > .rs-head, .rs-main > article { border: 1px solid CanvasText; }
+  /* The teal selected chip above would beat the shell's forced-colors rule (same specificity, later); give the system colours back. */
+  .rs-chip[aria-current="page"], .rs-chip[aria-pressed="true"] { border-color: Highlight; background: Highlight; color: HighlightText; }
 }
