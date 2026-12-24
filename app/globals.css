@@ -97,10 +97,11 @@ html, body { margin: 0; background: var(--rs-bg); }
 .rs-head h1, .rs-article-head h1, .ar-section-title, .rs-section-head h2 { font-weight: 800; letter-spacing: -.02em; }
 .rs-head h1:lang(th), .rs-article-head h1:lang(th) { letter-spacing: 0; }
 
-/* Page head: a map panel with a street grid and a cluster of pins, like the corner of a neighbourhood map. */
+/* Page head: a map panel with a street grid and a cluster of pins, like the corner of a neighbourhood map.
+   The round map is held inside the panel's top and bottom edges, so it shrinks in a short head and never crosses the border. */
 .rs-main > .rs-head { position: relative; max-width: none; padding: clamp(24px, 4vw, 40px); padding-right: clamp(24px, 22vw, 260px); border: 2px solid var(--ar-card-edge); border-radius: 28px; background: var(--rs-surface); box-shadow: 0 5px 0 var(--ar-card-edge); }
 .rs-main > .rs-head > * { max-width: var(--rs-measure); }
-.rs-main > .rs-head::after { content: ""; position: absolute; top: 50%; right: clamp(20px, 3vw, 40px); width: clamp(120px, 16vw, 190px); aspect-ratio: 1; translate: 0 -50%; background: var(--ar-map-pins) center / contain no-repeat; pointer-events: none; }
+.rs-main > .rs-head::after { content: ""; position: absolute; top: 16px; bottom: 16px; right: clamp(20px, 3vw, 40px); width: clamp(120px, 16vw, 190px); background: var(--ar-map-pins) right center / contain no-repeat; pointer-events: none; }
 @media (max-width: 640px) {
   .rs-main > .rs-head { padding: 22px 18px; border-radius: 22px; }
   .rs-main > .rs-head::after { display: none; }
