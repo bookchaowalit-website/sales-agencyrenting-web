@@ -191,7 +191,9 @@ test("APIs, headers and real 404 pages", async ({ request }) => {
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
   });
-  expect(home.headers()["content-security-policy"]).toContain("frame-ancestors");
+  expect(home.headers()["content-security-policy"]).toBe(
+    "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com",
+  );
   const properties = await (await request.get("/api/properties")).json();
   expect(properties).toHaveLength(8);
   expect((await (await request.get("/api/health")).json()).status).toBe("ok");
