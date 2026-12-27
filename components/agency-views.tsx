@@ -5,7 +5,7 @@ import { SiteMenu } from "@/components/site-menu";
 import { AREAS, areaOf, areasInUse, type Area } from "@/lib/areas";
 import { COPY, MODES, money, searchFields, typeLabel, type Locale, type Mode } from "@/lib/copy";
 import type { Property } from "@/lib/sampleData";
-import { formatListingDate } from "@/lib/utils";
+import { formatListingDate, photoAt } from "@/lib/utils";
 
 const SOURCE = "https://github.com/bookchaowalit-website/sales-agencyrenting-web";
 const HUB = "https://bookchaowalit.com/";
@@ -43,7 +43,7 @@ export function Frame({ locale, path, section, children }: { locale: Locale; pat
  * One listing as a card. The title link's ::after covers the whole card, so a click or tap anywhere on it opens
  * the listing; the arrow cue says so. The photo is the listing's own first image (sample data), decorative.
  */
-export function PropertyCard({ property, locale, headingLevel = 2 }: { property: Property; locale: Locale; headingLevel?: 2 | 3 }) {
+export function PropertyCard({ property, locale, headingLevel = 2, first = false }: { property: Property; locale: Locale; headingLevel?: 2 | 3; first?: boolean }) {
   const t = COPY[locale];
   const Heading = headingLevel === 3 ? "h3" : "h2";
   const photo = property.images[0];
@@ -52,8 +52,9 @@ export function PropertyCard({ property, locale, headingLevel = 2 }: { property:
     <article className="ar-card">
       {photo ? (
         // Sample photo from the listing's image field (Unsplash, see lib/sampleData.ts); the title and facts describe it.
+        // Asked for at the width it is shown; the first card's photo is the largest thing on a phone, so it goes first.
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="ar-card-photo" src={photo} alt="" width={800} height={600} loading="lazy" />
+        <img className="ar-card-photo" src={photoAt(photo, 640)} srcSet={[320, 480, 640, 800].map((w) => `${photoAt(photo, w)} ${w}w`).join(", ")} sizes="(max-width: 640px) 92vw, 360px" alt="" width={800} height={600} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
       ) : null}
       <div className="ar-card-body">
         <p className="ar-card-price">{money(property, locale)}</p>
@@ -71,7 +72,7 @@ export function PropertyGrid({ properties, locale, headingLevel }: { properties:
   // role="list": Safari/VoiceOver drops list semantics from a <ul> styled with list-style: none.
   return (
     <ul className="ar-grid" role="list">
-      {properties.map((property) => <li key={property.id}><PropertyCard property={property} locale={locale} headingLevel={headingLevel} /></li>)}
+      {properties.map((property, index) => <li key={property.id}><PropertyCard property={property} locale={locale} headingLevel={headingLevel} first={index === 0} /></li>)}
     </ul>
   );
 }

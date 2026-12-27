@@ -26,3 +26,14 @@ export function formatListingDate(value: string, timeZone: string = "Asia/Bangko
     const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
     return `${part("day")}/${part("month")}/${part("year")}`;
 }
+
+/** One Unsplash photo at the width asked for (4:3 as in lib/sampleData.ts), in the best format the browser takes. */
+export function photoAt(url: string, width: number): string {
+  if (!url.startsWith("https://images.unsplash.com/")) return url;
+  const at = new URL(url);
+  at.searchParams.set("w", String(width));
+  at.searchParams.set("h", String(Math.round(width * 0.75)));
+  at.searchParams.set("auto", "format");
+  at.searchParams.set("q", "60");
+  return at.toString();
+}
