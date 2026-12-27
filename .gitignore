@@ -138,3 +138,6 @@ Thumbs.db
 
 # typescript
 *.tsbuildinfo
+
+# browser tests
+/test-results/
