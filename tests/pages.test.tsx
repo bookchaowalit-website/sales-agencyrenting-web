@@ -175,7 +175,15 @@ describe("listing cards", () => {
     expect(out.match(/class="ar-card"/g)).toHaveLength(sampleProperties.length);
     for (const property of sampleProperties) {
       expect(out).toContain(`class="ar-card-link" href="/en/listings/${property.id}"`);
-      expect(out).toContain(`src="${photoAt(property.images[0], 640).replaceAll("&", "&amp;")}"`);
+    }
+    // Each card's photo is the listing's own picture and crop, asked for 640 wide.
+    const sources = [...out.matchAll(/<img class="ar-card-photo" src="([^"]+)"/g)].map((match) => new URL(match[1].replaceAll("&amp;", "&")));
+    expect(sources).toHaveLength(sampleProperties.length);
+    for (const property of sampleProperties) {
+      const own = new URL(property.images[0]);
+      expect(sources.map(String)).toContainEqual(
+        expect.stringContaining(`${own.origin}${own.pathname}?w=640&h=480&fit=crop&crop=entropy`),
+      );
     }
     // Only the first photo loads at once; a phone picks a small one from the set.
     expect(out.match(/loading="eager" fetchPriority="high"/g)).toHaveLength(1);
