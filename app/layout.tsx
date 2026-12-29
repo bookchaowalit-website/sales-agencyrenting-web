@@ -1,14 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Noto_Sans_Thai_Looped, Nunito } from "next/font/google";
+import { nunito, thaiLooped, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
-
-// Font variables sit on <html>: the Reader shell tokens live on :root and read them from there.
-// Nunito (rounded Latin) and Noto Sans Thai Looped (rounded loops for Thai): the neighbourhood-map identity, see DESIGN.md.
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
-const thaiLooped = Noto_Sans_Thai_Looped({ variable: "--font-thai-looped", subsets: ["thai"], weight: ["400", "600", "700", "800"], preload: false });
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -28,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts(nunito);
   return (
     <html lang="en" className={`${nunito.variable} ${thaiLooped.variable}`}>
       <body>{children}</body>

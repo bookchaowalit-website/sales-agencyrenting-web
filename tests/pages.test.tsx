@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 
 const redirect = vi.fn((url: string) => { throw new Error(`REDIRECT ${url}`); });
 const notFound = vi.fn(() => { throw new Error("NOT_FOUND"); });
-vi.mock("next/font/google", () => ({ Nunito: () => ({ variable: "geist" }), Noto_Sans_Thai_Looped: () => ({ variable: "noto" }) }));
 vi.mock("next/navigation", () => ({ redirect: (url: string) => redirect(url), notFound: () => notFound() }));
 
 import Home, { generateMetadata as homeMeta } from "@/app/[locale]/page";

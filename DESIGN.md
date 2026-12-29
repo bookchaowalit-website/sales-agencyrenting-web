@@ -4,8 +4,8 @@
 
 **In one line:** a rentals desk drawn like a neighbourhood map: teal water, coral map pins, a faint street map behind the page.
 
-- **Fonts:** Nunito (rounded Latin, 400–800) with Noto Sans Thai Looped (rounded Thai loops), both from next/font/google
-  (`app/layout.tsx`). Headings 800, body 400.
+- **Fonts:** Nunito (rounded Latin, 400–800) with Noto Sans Thai Looped (rounded Thai loops), the site's own copies
+  (`public/fonts`, `app/fonts.css`, `app/fonts.ts`). Headings 800, body 400.
 - **Palette** (tokens in `app/globals.css` override the Reader shell; `app/reader-shell.css` stays byte-identical):
 
 | Role | Light | Dark | Contrast light / dark |
