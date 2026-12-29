@@ -52,9 +52,9 @@ export function PropertyCard({ property, locale, headingLevel = 2, first = false
     <article className="ar-card">
       {photo ? (
         // Sample photo from the listing's image field (Unsplash, see lib/sampleData.ts); the title and facts describe it.
-        // Asked for at the width it is shown; the first card's photo is the largest thing on a phone, so it goes first. `sizes` follows .ar-grid (280 px columns: one from 320 px, two from 631 px, three from 944 px).
+        // Asked for at the width it is shown; the first card's photo is the largest thing on a phone, so it goes first. `sizes` follows .ar-grid (280 px columns: two from 631 px, three from 944 px; the breakpoints add 15 px for a classic scrollbar, so in between a sharper photo is asked for, never a blurry one).
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="ar-card-photo" src={photoAt(photo, 640)} srcSet={[320, 480, 640, 800].map((w) => `${photoAt(photo, w)} ${w}w`).join(", ")} sizes="(min-width: 1120px) 336px, (min-width: 944px) calc(33.3vw - 37px), (min-width: 800px) calc(50vw - 44px), (min-width: 631px) calc(46vw - 14px), (min-width: 400px) calc(92vw - 4px), calc(100vw - 36px)" alt="" width={800} height={600} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
+        <img className="ar-card-photo" src={photoAt(photo, 640)} srcSet={[320, 480, 640, 800].map((w) => `${photoAt(photo, w)} ${w}w`).join(", ")} sizes="(min-width: 1120px) 336px, (min-width: 959px) calc(33.3vw - 37px), (min-width: 800px) calc(50vw - 44px), (min-width: 646px) calc(46vw - 14px), (min-width: 400px) calc(92vw - 4px), calc(100vw - 36px)" alt="" width={800} height={600} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} />
       ) : null}
       <div className="ar-card-body">
         <p className="ar-card-price">{money(property, locale)}</p>
