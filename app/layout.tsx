@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { geistSans, notoThai, preloadFonts } from "./fonts";
+import { nunito, thaiLooped, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  preloadFonts(geistSans);
+  preloadFonts(nunito);
   return (
-    <html lang="en" className={`${geistSans.variable} ${notoThai.variable}`}>
+    <html lang="en" className={`${nunito.variable} ${thaiLooped.variable}`}>
       <body>{children}</body>
     </html>
   );

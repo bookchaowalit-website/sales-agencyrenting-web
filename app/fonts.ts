@@ -3,13 +3,13 @@ import "./fonts.css";
 
 // The font files are in public/fonts, their CSS in fonts.css. The classes set the --font-* variables.
 // Font variables sit on <html>: the Reader shell tokens live on :root and read them from there.
-export const geistSans = {
-  variable: "ff-geist-sans",
-  preload: ["/fonts/geist-latin.9b6f5ff4.woff2"],
+export const nunito = {
+  variable: "ff-nunito",
+  preload: ["/fonts/nunito-latin.20fc9b6f.woff2"],
 };
 
-export const notoThai = {
-  variable: "ff-noto-thai",
+export const thaiLooped = {
+  variable: "ff-thai-looped",
   preload: [],
 };
 
