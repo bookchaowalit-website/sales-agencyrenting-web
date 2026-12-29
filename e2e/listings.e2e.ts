@@ -203,3 +203,56 @@ test("APIs, headers and real 404 pages", async ({ request }) => {
     expect(await missing.text(), path).toContain("<h");
   }
 });
+
+test("each card photo is asked for at about the width it is shown", async ({ page }) => {
+  await open(page, "/en/listings");
+  for (const width of [320, 375, 660, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const slot = await page
+      .locator(".ar-card-photo")
+      .first()
+      .evaluate((img: HTMLImageElement) => {
+        // The length of the first `sizes` entry whose condition holds, turned into pixels by the browser.
+        const length = img.sizes
+          .split(/,\s*/)
+          .map((entry) => entry.match(/^(?:(\([^)]*\))\s+)?(.+)$/)!)
+          .find(([, query]) => !query || matchMedia(query).matches)![2];
+        const probe = document.createElement("div");
+        probe.style.width = length;
+        document.body.append(probe);
+        const said = probe.getBoundingClientRect().width;
+        probe.remove();
+        return { said, shown: img.clientWidth };
+      });
+    expect(Math.abs(slot.said - slot.shown), `${width}px: ${slot.said} for ${slot.shown}`).toBeLessThanOrEqual(5);
+  }
+});
+
+test("with a classic scrollbar, no card photo is asked for narrower than it is shown", async ({
+  page,
+}) => {
+  await open(page, "/en/listings");
+  // A scrollbar takes about 15 px of the layout but not of the media queries; headless browsers draw none.
+  await page.addStyleTag({ content: "html { padding-right: 15px }" });
+  for (const width of [640, 950]) {
+    await page.setViewportSize({ width, height: 900 });
+    const slot = await page
+      .locator(".ar-card-photo")
+      .first()
+      .evaluate((img: HTMLImageElement) => {
+        const length = img.sizes
+          .split(/,\s*/)
+          .map((entry) => entry.match(/^(?:(\([^)]*\))\s+)?(.+)$/)!)
+          .find(([, query]) => !query || matchMedia(query).matches)![2];
+        const probe = document.createElement("div");
+        probe.style.width = length;
+        document.body.append(probe);
+        const said = probe.getBoundingClientRect().width;
+        probe.remove();
+        return { said, shown: img.clientWidth };
+      });
+    expect(slot.said, `${width}px: ${slot.said} for ${slot.shown}`).toBeGreaterThanOrEqual(
+      slot.shown - 5,
+    );
+  }
+});

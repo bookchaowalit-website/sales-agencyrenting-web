@@ -21,6 +21,7 @@ import { filterListings } from "@/components/agency-views";
 import { AREAS, areaOf, areasInUse, parseArea } from "@/lib/areas";
 import { COPY, money, parseMode, typeLabel } from "@/lib/copy";
 import { sampleProperties } from "@/lib/sampleData";
+import { photoAt } from "@/lib/utils";
 
 const params = (locale: string) => Promise.resolve({ locale });
 const search = (values: Record<string, string> = {}) => Promise.resolve(values);
@@ -158,14 +159,35 @@ describe("Thai place search", () => {
   });
 });
 
+describe("photoAt", () => {
+  it("asks for the width at 4:3 and keeps the crop of the sample photo", () => {
+    const at = new URL(photoAt(sampleProperties[0].images[0], 480));
+    expect(Object.fromEntries(at.searchParams)).toEqual({ w: "480", h: "360", fit: "crop", crop: "entropy", cs: "tinysrgb", auto: "format", q: "60" });
+  });
+  it("leaves other addresses alone", () => {
+    expect(photoAt("/local.jpg", 480)).toBe("/local.jpg");
+  });
+});
+
 describe("listing cards", () => {
   it("makes every listing one card whose title link covers it, with a View listing cue and its own photo", async () => {
     const out = await html(Listings({ params: params("en"), searchParams: search() }));
     expect(out.match(/class="ar-card"/g)).toHaveLength(sampleProperties.length);
     for (const property of sampleProperties) {
       expect(out).toContain(`class="ar-card-link" href="/en/listings/${property.id}"`);
-      expect(out).toContain(`src="${property.images[0].replaceAll("&", "&amp;")}"`);
     }
+    // Each card's photo is the listing's own picture and crop, asked for 640 wide.
+    const sources = [...out.matchAll(/<img class="ar-card-photo" src="([^"]+)"/g)].map((match) => new URL(match[1].replaceAll("&amp;", "&")));
+    expect(sources).toHaveLength(sampleProperties.length);
+    for (const property of sampleProperties) {
+      const own = new URL(property.images[0]);
+      expect(sources.map(String)).toContainEqual(
+        expect.stringContaining(`${own.origin}${own.pathname}?w=640&h=480&fit=crop&crop=entropy`),
+      );
+    }
+    // Only the first photo loads at once; a phone picks a small one from the set.
+    expect(out.match(/loading="eager" fetchPriority="high"/g)).toHaveLength(1);
+    expect(out.match(/loading="lazy"/g)).toHaveLength(sampleProperties.length - 1);
     expect(out).toContain(`${COPY.en.viewListing} →`);
   });
 
