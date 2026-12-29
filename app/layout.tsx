@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Noto_Sans_Thai } from "next/font/google";
+import { nunito, thaiLooped, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
-
-// Font variables sit on <html>: the Reader shell tokens live on :root and read them from there.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const notoThai = Noto_Sans_Thai({ variable: "--font-noto-thai", subsets: ["thai"], weight: ["400", "600", "700"], preload: false });
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -27,8 +23,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preloadFonts(nunito);
   return (
-    <html lang="en" className={`${geistSans.variable} ${notoThai.variable}`}>
+    <html lang="en" className={`${nunito.variable} ${thaiLooped.variable}`}>
       <body>{children}</body>
     </html>
   );
